@@ -2,4 +2,4 @@
 We use [Travis CI](https://travis-ci.com/github/matthaeusheer/pokino) as a continuous integration service for the project. Our travis pipline (see [.travis.yml](https://github.com/matthaeusheer/pokino/blob/main/.travis.yml) file) consists of 3 steps: _test_, _build_, _deploy_. Every service in our micro-service setup is a nested travis pipeline with its own travis file and is being imported at the top level travis file. Since the build step represents a complete build of the full application (e.g. for end-to-end testing), it is also contained in the top-level travis file. We test our services isolated in docker containers which are built and run on the travis virtual machine. That way our tests are reproducible and run in the very same environment in which the application will be finally deployed.
 
 # Continuous Deployment (CD)
-...
+Whenever a pull request is succesfully merged into the main branch, our CD pipeline (see [deploy.yml](https://github.com/matthaeusheer/pokino/blob/feature/CD/deploy.yml) file) builds the docker images from the new main branch code base and pushes those to our docker registry on docker hub.
