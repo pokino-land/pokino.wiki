@@ -1,0 +1,2 @@
+# Overview
+The pokino application is hosted on a virtual machine instance on the Google Cloud Platform (GCP), both the back- and frontend. It is designed as a micro-service architecture where every service runs in its own docker container. The frontend application runs as a single service while the backend is split up into multiple services. The complete application is managed using docker compose. 
