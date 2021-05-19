@@ -22,6 +22,7 @@ collision detection, simulation of physics with euler explicit integration schem
 
 handling of api calls to backend for random pokemon, random weather
 
+![](file:///C:/Users/marcu/Desktop/Studium/SS22/ASE/render_architecture.png)
 ## Physics
 To allow for a physical plausible movement of the ball we use newton mechanics. In newton mechanics a object only moves when a force is acting upon it. For the game we use gravity and wind as forces. The gravitational force on earth is -9.81 m/s, the force of the wind is queried through the backend and can vary. The different forces are then summed up and simulated. 
 
