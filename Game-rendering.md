@@ -4,16 +4,22 @@ Overview on ports used throughout the pokino micro-services.
 The rendering of the game is done using threejs, a javascript library for webgl. All components of the game are stored as seperate classes in the model folder in the frontend. 
 
 - PokinoScene
+
 managing of all scene objects, day/night cyclus, setup of camera matrix, background texture
 - player
+
 rendering of the player, input handling, handling of ball object
 - enemy
+
 rendering of enemy pokemon, movement pattern for enemy, collision handling
 - ball
+
 rendering of ball object
 - physics
+
 collision detection, simulation of physics with euler explicit integration scheme 
 - apiHandler
+
 handling of api calls to backend for random pokemon, random weather
 
 ## Physics
