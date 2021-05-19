@@ -24,10 +24,16 @@ handling of api calls to backend for random pokemon, random weather
 
 ## Physics
 To allow for a physical plausible movement of the ball we use newton mechanics. In newton mechanics a object only moves when a force is acting upon it. For the game we use gravity and wind as forces. The gravitational force on earth is -9.81 m/s, the force of the wind is queried through the backend and can vary. The different forces are then summed up and simulated. 
+
 F_sum = ma (newtons second law)
+
 This is a differential equation and can be solved for x to give the trajectory of the ball. In general there exists no analytical solution to this differential equation, so we use a numerical approach, using eulers explicit integration scheme. 
+
 x_i+1 = x_i + h * v_i
+
 v_i+1 = v_i + h * f / m;
+
 h is the step size and gives how fine grained the simulation is, in expense for more computation. 
 
 ## Testing 
+Every render class has its own spec.ts file for the karma unit tests. Currently there is only a very basic testing of fundamental class attributes.
