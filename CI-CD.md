@@ -16,9 +16,11 @@ Deployment steps:
 
 - install google cloud cli
 
-- authentica as service account with key-file
+- authenticate as service account with key-file
 
 - execute deployment script on google compute engine
+
+- deployment script stops all running container, pulls latest images from docker hub, and reruns these new images
 
 # Useful resources
 - Google Cloud Service Account SSH commands: https://cloud.google.com/compute/docs/tutorials/service-account-ssh?hl=de
