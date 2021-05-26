@@ -4,5 +4,13 @@ We use [Travis CI](https://travis-ci.com/github/matthaeusheer/pokino) as a conti
 # Continuous Deployment (CD)
 Whenever a pull request is succesfully merged into the main branch, our CD pipeline builds the docker images from the new main branch code base and pushes those to our docker registry on [docker hub](https://hub.docker.com/repository/docker/matthaeusheer/pokino-game). Every service has its own repository on the docker registry. Images created upon a merge into master are taged with ":latest" while release images are tagged with the respective version of the release, e.g. ":0.1.5". After being pushed onto the registry upon a successful merge of a pull request into the main branch, the deployment pipeline logs on into google cloud by using a so-called service account. It will then perform an ssh command on the virtual machine where the application is being deployed to pull the latest docker images from the registry and re-start the application on the fly with the updated images.
 
+To connect travis with the google cloud service account we use a key-file. This key-file is encrypted using openSSL and the keys for decryption are stored as environment variables in travis. The key-file is then used with the google cloud cli to authenticate as service account and to execute the script.
+
+Deployment steps:
+
+- build everything with docker-compose build
+
+- 
+
 # Useful resources
 - Google Cloud Service Account SSH commands: https://cloud.google.com/compute/docs/tutorials/service-account-ssh?hl=de
