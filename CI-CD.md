@@ -7,7 +7,8 @@ Every service in our micro-service setup is a nested travis pipeline with its ow
 
 For every pull request travis runs the continuous integration pipeline without the deployment step.
 
-https://github.com/pokino-project/pokino/blob/main/wiki/travis_pr_build.PNG
+![ci](https://github.com/pokino-project/pokino/blob/main/wiki/travis_pr_build.PNG "CI pipeline")
+
 
 
 
