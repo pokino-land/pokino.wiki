@@ -22,5 +22,7 @@ Deployment steps:
 
 - deployment script stops all running container, pulls latest images from docker hub, and reruns these new images
 
+Compute Engine Ip: **http://34.65.96.186:4200/**
+
 # Useful resources
 - Google Cloud Service Account SSH commands: https://cloud.google.com/compute/docs/tutorials/service-account-ssh?hl=de
