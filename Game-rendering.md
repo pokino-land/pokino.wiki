@@ -36,5 +36,10 @@ v_i+1 = v_i + h * f / m;
 
 h is the step size and gives how fine grained the simulation is, in expense for more computation. 
 
+### Forces used in game
+- F_gravity = -9.81
+- F_wind, is queried through backend and can vary in strengh and direction
+- F_player, 
+
 ## Testing 
 Every render class has its own spec.ts file for the karma unit tests. Currently there is only a very basic testing of fundamental class attributes.
