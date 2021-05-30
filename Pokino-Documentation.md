@@ -36,9 +36,15 @@ Expose easy to consume Pokémon data for the frontend in the form of GET endpoin
 
 ### Weather Service
 To include additional behaviour such as changing backgrounds and wind within the game, this service provides corresponding endpoints to be consumed by the frontend.
+Initially, we pulled the weather from an API called [OpenWeatherMap](https://openweathermap.org/). We used to call its API with a designated key and harvest some weather details to include in our game. Since actual weather only changes very slowly and this would not be visible in our application, we changed the weather stats to be randomly generated. This means that we initially fetched resources from an additional API, but rejected these changes again for a nicer experience. Since calling another external API was one of the requirements, we left the code that would call the API still in the WeatherController.java class as a proof that we did fulfill this requirement.
 
 ### Frontend
-TBD...
+The frontend primarily serves two roles:
+- as an interface for the user which he can use to register with a name and set up to play;
+- and as the host of the actual game screen, in which all the rendering is done.
+To achieve this, the frontend uses an ApiService that handles the calls to all of the backend services and their responses. This service acts as the base of other services and is injected into selected components that directly need to call an API endpoint.
+In addition, There is a GameStreamingService that handles the real-time game streaming with the Game service in the backend via STOMP.
+The Frontend is organised into the following 
 
 ## Technologies
 ### Core Technologies
@@ -153,7 +159,13 @@ To test our running application (e.g. querying the game statuses) and run throug
 </p>
 
 # Conclusions
-TBD... what went well, where did we have challenges?
-- travis budget
+## Generally
+In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. We also learned a lot in a variety of different fields, such as organizing a project, 
+
+## Challenges
+### Real-Time Streaming
+
+
+### Travis Budget
 - CD authorization
 - ...
