@@ -27,6 +27,18 @@ The application is set up as a micro-service architecture and sub-divided into f
   <img width="700" src="https://github.com/pokino-land/pokino/blob/main/wiki/pokino-services.png">
 </p>
 
+### Game Service
+Main responsibilities: Track player login and their status (waiting in lobby, ready to play queue), manage games incl. the game state machine, provide communication protocols for game setup and game play / streaming and provide leaderboard data.
+
+### Pokemon Service
+Expose easy to consume Pokémon data for the frontend in the form of GET endpoints to retrieve specific or random Pokémon objects.
+
+### Weather Service
+To include additional behaviour such as changing backgrounds and wind within the game, this service provides corresponding endpoints to be consumed by the frontend.
+
+### Frontend
+TBD...
+
 ## Technologies
 ### Core Technologies
 <p align="center">
@@ -69,11 +81,20 @@ To separate the front- and backend we put those into two separate top-level dire
 ```
 
 # Tasks Scheduling
+## Agile Development
+We started with a "light" scrum workflow in mind that include weekly meetings, a product backlog and a sprint backlog paired with an appropriate review process. Over the course of the project we transitioned into a more kanban-like workflow while keeping the weekly meetings. This process was far more suitable for this project compared to defined weekly sprint backlogs and resulted in smoother development and progress. Every week we would review the process, discuss challenges and potentially combine our results in pair programming sessions if needed. We made heavy use of the Github issues and Projects capabilities to track our issues and review open pull requests. 
 <p align="center">
-  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/kanban.png">
+  <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/kanban.png">
 </p>
 
+## Our Git Workflow
+Our main branch is protected s.t. one cannot push directly onto main without a review. We require one review per pull request from a team mate. For every feature we branch away from the main branch (in rare occasion, if it made sense from other feature branches) and merge back into main only through pull requests. Our reviews yielded fruitful discussions and made sure we follow consistent coding patterns and style guidelines.
+
+## Task Segmentation
+Matthäus was responsible for the backend services while Leo and Steven took care of the frontend and rendering components. That way, we had clear responsibilities throughout the project and would make individual progress without relying on other peoples work too much. We could easily synchronise in our weekly meetings to wire new features which have been implemented in the back- and frontend separately.
+
 # Versioning
+The following image shows our simple versioning model we would start with. Please refer to the Git Workflow section right above for the branching setup. We skipped the weekly releases from master since we quickly would implement a running CD pipeline. To focus on agile development and running code, we regarded every automatic deploy from the main branch after every merged pull request as a directly deployed mini-release.
 <p align="center">
   <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/branching_model.png">
 </p>
