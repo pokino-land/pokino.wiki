@@ -1,6 +1,12 @@
 # Idea & Motivation
 In this project, we implemented  a  simple  multiplayer  Pokémon  catching  game  in  order  to  use the public [Pokémon kaggle dataset](https://www.kaggle.com/abcsds/pokemon) in a playful environment. Building a real-time, interactive multi-user web-application came along with a set of interesting technical challenges like building streaming services via web-sockets between several frontend clients and the backend which is being deployed as a micro-service architecture in the cloud.
 
+
+The following idea shows an initial draft from our early brainstorming sessions. Note: This is drawn on good old Microsoft paint! :sunglasses:
+<p align="center">
+  <img width="500" src="https://github.com/pokino-land/pokino/blob/main/wiki/first_idea.png">
+</p>
+
 # Application Design
 ## Usage Experience and Functionalities
 - When a user enters the website he is presented the main screen where he is prompted to choose a nickname.\
@@ -18,9 +24,19 @@ In this project, we implemented  a  simple  multiplayer  Pokémon  catching  gam
 The application is set up as a micro-service architecture and sub-divided into front- and backend services. The _pokino-app_ frontend is not subdivided into several services and is implemented using the [Angular](https://angular.io/) framework. This decision is based on the fact that Angular is a popular full-fledged frontend framework backed by a large community and support. Furthermore, one team-member had substantial experience in using Angular while a second one was keen to learn more about it. The three backend services are implemented as [Java Spring Boot](https://spring.io/) applications. This framework is a popular choice for web backend systems and we were eager to learn more about it. It has excellent support for database integration via [Spring Data JPA](https://spring.io/projects/spring-data-jpa) as well as easy to setup REST endpoint capabilities using [Spring MVC](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html). Furthermore it has good support for [websockets](https://de.wikipedia.org/wiki/WebSocket#:~:text=Das%20WebSocket%2DProtokoll%20ist%20ein,der%20auch%20WebSockets%20unterst%C3%BCtzt%2C%20herzustellen.) using the [STOMP](https://stomp.github.io/) protocol. 
 
 <p align="center">
-  <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/pokino-services.png">
+  <img width="700" src="https://github.com/pokino-land/pokino/blob/main/wiki/pokino-services.png">
 </p>
 
+## Technologies
+### Core Technologies
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/core_technologies.png">
+</p>
+
+### Auxiliary Technologies
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/auxiliary_technologies.png">
+</p>
 
 # Source Code Structure
 ## Single- vs Multi-Repository Setup
