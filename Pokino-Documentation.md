@@ -81,8 +81,8 @@ To separate the front- and backend we put those into two separate top-level dire
 └── wiki
 ```
 
-Just for fun, some number crunching...  
-:zero: :zero: :zero: :three: developers
+Just for fun, some number crunching...   
+:zero: :zero: :zero: :three: developers  
 :zero: :zero: :seven: :nine: pull requests  
 :zero: :two: :five: :one: commits  
 :two: :six: :nine: :zero: lines of java code  
