@@ -166,7 +166,7 @@ To test our running application (e.g. querying the game statuses) and run throug
 
 # Conclusions
 ## Generally
-In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. The game is still very buggy, but given the time that we had we think that the result is appealing. We also learned a lot in a variety of different fields, such as organizing a project, building backend applications with Spring Boot and frontend applications with Angular, rendering an actual game with ThreeJS, implementing real-time streaming, deployment, continuous integration - and the list goes on. Building this application from scratch exposed us to all sorts of different problems and we feel that it greatly widened our horizons.
+In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. The game is still a bit buggy, and in the hosted version on 34.65.96.186:4200/, turn-taking does not work (last time we tested locally, it did work however - seems to be a weird JSON parsing bug), but given the time that we had we think that the result is appealing. We also learned a lot in a variety of different fields, such as organizing a project, building backend applications with Spring Boot and frontend applications with Angular, rendering an actual game with ThreeJS, implementing real-time streaming, deployment, continuous integration - and the list goes on. Building this application from scratch exposed us to all sorts of different problems and we feel that it greatly widened our horizons.
 
 ## Challenges
 ### Real-Time Streaming
