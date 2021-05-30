@@ -27,7 +27,7 @@ The application is set up as a micro-service architecture and sub-divided into f
 We opted for a single-repository to facilitate development and the reviewing process. It is far more suitable for a project this size and has no drawbacks when it comes to implementing a micro-service architecture as long as the single services are well separated logically and structure-wise. 
 
 ## Code Directory Structure
- The frontend is implemented in 
+To separate the front- and backend we put those into two separate top-level directories. The backend then holds sub-directories for each micro-service which are implemented as Spring Boot applications each. The micro-services and the backend only communicate via REST or websockets, so there is no coupling of code and each service can be deployed independently. Additional folders hold assets or documentation such as the api folder which holds the [OpenAPI](https://swagger.io/) specification for the communication between the micro-services.
 ```
 ├── api
 ├── assets
