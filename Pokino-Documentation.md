@@ -69,8 +69,14 @@ To separate the front- and backend we put those into two separate top-level dire
 ```
 
 # Tasks Scheduling
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/kanban.png">
+</p>
 
 # Versioning
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/branching_model.png">
+</p>
 
 # Pull Requests & Merging
 
