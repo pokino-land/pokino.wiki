@@ -140,10 +140,14 @@ Google Cloud Platform (GCP) offers several services to host and run container-ba
 
 # Testing & Quality Checks
 ## Frontend
-TBD...
+### Unit Testing with Karma/Jasmine
+The frontend uses [karma](https://karma-runner.github.io/latest/index.html) and [jasmine](https://jasmine.github.io/) for unit testing the components and services. This is the standard testing framework for angular aplications and well supported by an active community, which is why we chose to stick with this setup.
+
+### E2E Tests with [Protractor](https://www.protractortest.org/)
+Initially, we wanted to test the rendered game using protractor: this would have enabled us to fully harness the potential of end-to-end tests in that we could have tested the fully rendered game. Due to time reasons, we could unfortunately not implement these tests. It would have been a useful addition to the project for directly testing the final game mechanics, and would be on the top of our bucket list if we had more time.
 
 ## Backend
-The backend uses the poular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services.
+The backend uses the popular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services.
 
 ## Code Coverage
 As described in the CI/CD section, every service holds its own travis definition file. It is responsible to push the code coverage reports which are generated e.g. by jacoco to codecov for visualization and coverage tracking. A badge with the current code coverage and link to our codecov repository has been added to the main README.
@@ -160,12 +164,14 @@ To test our running application (e.g. querying the game statuses) and run throug
 
 # Conclusions
 ## Generally
-In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. We also learned a lot in a variety of different fields, such as organizing a project, 
+In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. We also learned a lot in a variety of different fields, such as organizing a project, building backend applications with Spring Boot and frontend applications with Angular, rendering an actual game with ThreeJS, implementing real-time streaming, deployment, continuous integration - and the list goes on. Building this application from scratch exposed us to all sorts of different problems and we feel that it greatly widened our horizons.
 
 ## Challenges
 ### Real-Time Streaming
+We expected real-time streaming to be a complex task, but it really consumed a big part of our development time; getting everything to run smoothly with multiple open sockets, making sure everything was running synchronously and rendering were all very challenging tasks. We did learn a lot about the technicalities of real-time streaming during this process, however, and once everything worked out it meant all the more joy for our development team :)
 
+#### RabbitMQ
+Initially we wanted to stream using RabbitMQ; we spent a lot of time with researching this and setting everything up, only to realize that RabbitMQ was not really suitable for web applications like angular applications. This is why we switched to WebSockets with the STOMP protocol, which is specifically designed to accomodate for the web case.
 
 ### Travis Budget
 - CD authorization
-- ...
