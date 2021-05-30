@@ -118,6 +118,12 @@ This will pull the docker images from our public docker-hub repositories (in cas
 ```
 docker-compose build
 ```
+The application can then be accessed in any browser on 
+```
+localhost:4200
+```
+Please note the ports for the backend services in the _Ports_ page of the wiki documentation.
+
 ## Deployment on Google Cloud Platform
 Google Cloud Platform (GCP) offers several services to host and run container-based applications. We opted for the variant with most flexibility by renting a bare Ubuntu 18.04 instance on the Google Cloud Compute Engine. This means that we had to install docker on the virtual machine ourselves before being able to deploy our application. On the flip side we have full freedom over the machine and can set it up in any way we want and install any tools we desire. Every new user on GCP is being granted a 300$ budget for any service on GCP. We rented a relatively small VM with 2GB of memory and two skylake-based CPUs. By the end of the project we had 260$ left from our budget. Additional actions were required to whitelist the appropriate ports on the machine as well as granting access to all our team members and the service account for the continuous deployment pipeline. For more details on the continuous deployment pipeline, please see CI/CD Pipeline above.
 
