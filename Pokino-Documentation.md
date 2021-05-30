@@ -140,3 +140,9 @@ The following image shows our code testing coverage over time. Given the short t
 <p align="center">
   <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/code_coverage.png">
 </p>
+
+## Testing with Postman
+To test our running application (e.g. querying the game statuses) and run through scenarios easily (e.g. register players and start games), we did set up a shared postman collection with common functionalities. In this collection, we parametrized the host and ports to run queries against remote servers or local development servers.
+<p align="center">
+  <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/postman_collection.png">
+</p>
