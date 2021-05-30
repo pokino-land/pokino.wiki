@@ -122,7 +122,6 @@ Whenever a pull request is succesfully merged into the main branch, our CD pipel
 To connect travis with the google cloud service account we use a key-file (pokino-312318-d0c162062d59.json.enc). This key-file is encrypted using openSSL and the keys for decryption are stored as environment variables in travis. The key-file is then used with the google cloud cli to authenticate as service account and to execute the script.
 [more details](https://github.com/pokino-land/pokino/wiki/CI-CD)
 
- Deployability
 ## Running the Application
 The whole application can be started on any system running Docker with one single command:
 ```
@@ -177,4 +176,6 @@ We expected real-time streaming to be a complex task, but it really consumed a b
 Initially we wanted to stream using RabbitMQ; we spent a lot of time with researching this and setting everything up, only to realize that RabbitMQ was not really suitable for web applications like angular applications. This is why we switched to WebSockets with the STOMP protocol, which is specifically designed to accomodate for the web case.
 
 ### Travis Budget
-- CD authorization
+Travis has a budget when using their virtual machines to run the CI/CD pipeline when using a free account. After a certain amount of builds the budget is used up, and no more automatic testing and builds are possible. Their premium account is quite expensive, so we just created a new travis account to start over with the free budget. We had to do this procedure several times, but the next time a different free to use service, would be better.
+### Google Compute Engine Authorization
+The connection of travis ci and the google compute engine is quite difficult. We didnt use the app engine which has some inbuild travis support already, since we wanted to use our own deployment pipeline.
