@@ -32,7 +32,7 @@ services/components/etc.
 #### ThreeJS Rendering
 To distinguish the rendering part from the rest of the frontend, we use different code styling for this section. This means that:
 - rendering class names should start with lower case and be in camel case, e.g. ’className’
-- objects should generally take camel case and start with lower case as well, e.g. ’gameState’. Any objects that are directly involved in the rendering process should take the prefix 'm_'
+- objects should generally take camel case and start with lower case as well, e.g. ’gameState’. Any objects that are directly involved in the rendering process should take the prefix 'm_' to signal that they are member variables
 
 ### Backend
 We follow the [Spring Boot Style Guide](https://github.com/helpermethod/spring-boot-style-guide) for the backend; thus:
