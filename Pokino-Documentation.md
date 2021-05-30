@@ -3,7 +3,6 @@ This document is the main documentation for the final delivery of our project fo
 # Idea & Motivation
 In this project, we implemented  a  simple  multiplayer  Pokémon  catching  game  in  order  to  use the public [Pokémon kaggle dataset](https://www.kaggle.com/abcsds/pokemon) in a playful environment. Building a real-time, interactive multi-user web-application came along with a set of interesting technical challenges like building streaming services via web-sockets between several frontend clients and the backend which is being deployed as a micro-service architecture in the cloud.
 
-
 The following idea shows an initial draft from our early brainstorming sessions. Note: This is drawn on good old Microsoft paint! :sunglasses:
 <p align="center">
   <img width="500" src="https://github.com/pokino-land/pokino/blob/main/wiki/first_idea.png">
@@ -82,6 +81,11 @@ To separate the front- and backend we put those into two separate top-level dire
 └── wiki
 ```
 
+Just for fun, some number crunching...  
+:zero: :zero: :seven: :nine: pull requests  
+:zero: :two: :five: :one: commits  
+:two: :six: :nine: :zero: lines of Java code  
+
 # Tasks Scheduling
 ## Agile Development
 We started with a "light" scrum workflow in mind that include weekly meetings, a product backlog and a sprint backlog paired with an appropriate review process. Over the course of the project we transitioned into a more kanban-like workflow while keeping the weekly meetings. This process was far more suitable for this project compared to defined weekly sprint backlogs and resulted in smoother development and progress. Every week we would review the process, discuss challenges and potentially combine our results in pair programming sessions if needed. We made heavy use of the Github issues and Projects capabilities to track our issues and review open pull requests. 
@@ -146,3 +150,9 @@ To test our running application (e.g. querying the game statuses) and run throug
 <p align="center">
   <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/postman_collection.png">
 </p>
+
+# Conclusions
+TBD... what went well, where did we have challenges?
+- travis budget
+- CD authorization
+- ...
