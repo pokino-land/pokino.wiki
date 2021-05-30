@@ -79,9 +79,35 @@ To separate the front- and backend we put those into two separate top-level dire
 </p>
 
 # Pull Requests & Merging
+## Pull Request and Review process
+TBD...
+
+## CI/CD Pipeline
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/ci_cd_pipeline.png">
+</p>
 
 # Documentation
 
-# Deployability
 
-# Tasting & Quality Checks
+# Deployability
+## Running the Application
+The whole application can be started on any system running Docker with one single command:
+```
+docker-compose up
+```
+This will pull the docker images from our public docker-hub repositories (in case they are not available locally yet) and start the application. When the source code is available, the images can be built easily using 
+```
+docker-compose build
+```
+## Deployment on Google Cloud Platform
+Google Cloud Platform (GCP) offers several services to host and run container-based applications. We opted for the variant with most flexibility by renting a bare Ubuntu 18.04 instance on the Google Cloud Compute Engine. This means that we had to install docker on the virtual machine ourselves before being able to deploy our application. On the flip side we have full freedom over the machine and can set it up in any way we want and install any tools we desire. Every new user on GCP is being granted a 300$ budget for any service on GCP. We rented a relatively small VM with 2GB of memory and two skylake-based CPUs. By the end of the project we had 260$ left from our budget. Additional actions were required to whitelist the appropriate ports on the machine as well as granting access to all our team members and the service account for the continuous deployment pipeline. For more details on the continuous deployment pipeline, please see CI/CD Pipeline above.
+
+# Testing & Quality Checks
+## Frontend
+
+## Backend
+The backend uses the poular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services.
+
+## Code Coverage
+As described in the CI/CD section, every service holds its own travis definition file. It is responsible to push the code coverage reports which are generated e.g. by jacoco to codecov for visualization and coverage tracking. A badge with the current code coverage and link to our codecov repository has been added to the main README.
