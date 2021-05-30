@@ -87,9 +87,6 @@ We started with a "light" scrum workflow in mind that include weekly meetings, a
   <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/kanban.png">
 </p>
 
-## Our Git Workflow
-Our main branch is protected s.t. one cannot push directly onto main without a review. We require one review per pull request from a team mate. For every feature we branch away from the main branch (in rare occasion, if it made sense from other feature branches) and merge back into main only through pull requests. Our reviews yielded fruitful discussions and made sure we follow consistent coding patterns and style guidelines.
-
 ## Task Segmentation
 Matthäus was responsible for the backend services while Leo and Steven took care of the frontend and rendering components. That way, we had clear responsibilities throughout the project and would make individual progress without relying on other peoples work too much. We could easily synchronise in our weekly meetings to wire new features which have been implemented in the back- and frontend separately.
 
@@ -100,18 +97,16 @@ The following image shows our simple versioning model we would start with. Pleas
 </p>
 
 # Pull Requests & Merging
-## Pull Request and Review process
-TBD...
+## Git Workflow, Pull Request and Review Process
+Our main branch is protected s.t. one cannot push directly onto main without a review. We require one review per pull request from a team mate. For every feature we branch away from the main branch (in rare occasion, if it made sense from other feature branches) and merge back into main only through pull requests. Our reviews yielded fruitful discussions and made sure we follow consistent coding patterns and style guidelines.
 
 ## CI/CD Pipeline
 <p align="center">
   <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/ci_cd_pipeline.png">
 </p>
+TBD: More detailed description on the CI/CD pipeline.
 
-# Documentation
-
-
-# Deployability
+ Deployability
 ## Running the Application
 The whole application can be started on any system running Docker with one single command:
 ```
@@ -126,6 +121,7 @@ Google Cloud Platform (GCP) offers several services to host and run container-ba
 
 # Testing & Quality Checks
 ## Frontend
+TBD...
 
 ## Backend
 The backend uses the poular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services.
