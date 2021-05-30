@@ -130,7 +130,7 @@ The backend uses the poular [junit5](https://junit.org/junit5/docs/current/user-
 
 ## Code Coverage
 As described in the CI/CD section, every service holds its own travis definition file. It is responsible to push the code coverage reports which are generated e.g. by jacoco to codecov for visualization and coverage tracking. A badge with the current code coverage and link to our codecov repository has been added to the main README.
-The following image shows our code testing coverage over time.
+The following image shows our code testing coverage over time. Given the short time-frame of the project and the wealth of features developed, we are more than happy with a coverage of 50%, although this can be pushed even further with ease.
 <p align="center">
-  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/code_coverage.png">
+  <img width="800" src="https://github.com/pokino-land/pokino/blob/main/wiki/code_coverage.png">
 </p>
