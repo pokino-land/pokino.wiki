@@ -36,20 +36,18 @@ The following state-machine diagram depicts the state machine logic, which is be
   <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_state_machine.png">
 </p>
 
-The following flow diagram shows the game initialization procedure whichis a combination of REST and websocket (WS) calls to start the .
+The following flow diagram shows the game initialization procedure whichis a combination of REST and websocket (WS) calls to start the game for both frontend clients in a proper way.
 <p align="center">
-  <img width="1000" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_initialisation_protocol.png">
+  <img width="950" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_initialisation_protocol.png">
 </p>
 
-Game play mode relies heavier on websocket communication to constantly stream the game state observed and calculated by the playing player to the currently non-playing player. For coarse game state updates such as caught Pokémon events, the frontend client will inform the backend via an appropriate REST endpoint. This is depicted in the following flow diagram.
+Game play mode relies heavier on websocket communication to constantly stream the game state observed and calculated by the playing player to the currently non-playing player. For coarse game state updates such as caught Pokémon events, the frontend client will inform the backend via an appropriate REST endpoint. This is depicted in the following flow diagram. Turn-taking switches are send from the backend to the frontend via a switch websocket topic.
 <p align="center">
-  <img width="1000" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_play_protocol.png">
+  <img width="950" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_play_protocol.png">
 </p>
-
-
 
 ### Pokemon Service
-Expose easy to consume Pokémon data for the frontend in the form of GET endpoints to retrieve specific or random Pokémon objects.
+Expose easy to consume Pokémon data for the frontend in the form of GET endpoints to retrieve specific or random Pokémon objects. This service holds an in-memory H2 database which has been filled with the Pokémon data from the public kaggle dataset.
 
 ### Weather Service
 To include additional behaviour such as changing backgrounds and wind within the game, this service provides corresponding endpoints to be consumed by the frontend.
