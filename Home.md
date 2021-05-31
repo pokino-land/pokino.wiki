@@ -31,6 +31,10 @@ The application is set up as a micro-service architecture and sub-divided into f
 
 ### Game Service
 Main responsibilities: Track player login and their status (waiting in lobby, ready to play queue), manage games incl. the game state machine, provide communication protocols for game setup and game play / streaming and provide leaderboard data.
+The following state-machine diagram depicts the state machine logic, which is being implemented in the backend. Every state needs to handle incoming game events and returns an instance of the subsequent state while tracking the event that led to the new state. Since a game state machine is attached to every game instance which are all together managed by a global game manager class which has no access to the actual states, the game manager class itself is registered as an observer to game states to take down whole game instances as soon as they switch into the shutdown state. The game services exposes several REST endpoints for the frontend to initialise and interact with running games as described in our global swagger specification.
+<p align="center">
+  <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/game_state_machine.png">
+</p>
 
 ### Pokemon Service
 Expose easy to consume Pokémon data for the frontend in the form of GET endpoints to retrieve specific or random Pokémon objects.
