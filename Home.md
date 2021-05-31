@@ -16,13 +16,14 @@ The following idea shows an initial draft from our early brainstorming sessions.
 - When he feels ready, he can press a "ready" button entering a waiting queue where he will be matched with other ready-to-go players.
 - As soon as he is matched to an opponent, both players will enter a game-play screen.
 - The game is turn-based and the player can throw Poké-balls to catch Pokémon which are walking or flying around.
+- The opponent will see exactly how the other player throws its ball using live streaming over websockets.
 - The wind from the current weather situation will affect the flying curve of the Pokéball additional to gravity.
 - The game ends when a player has caught five Pokémon.
 - Both players will switch back to the lobby - ready for the next duel.
 
 
 ## Services and Components
-The application is set up as a micro-service architecture and sub-divided into front- and backend services. The _pokino-app_ frontend is not subdivided into several services and is implemented using the [Angular](https://angular.io/) framework. This decision is based on the fact that Angular is a popular full-fledged frontend framework backed by a large community and support. Furthermore, one team-member had substantial experience in using Angular while a second one was keen to learn more about it. The three backend services are implemented as [Java Spring Boot](https://spring.io/) applications. This framework is a popular choice for web backend systems and we were eager to learn more about it. It has excellent support for database integration via [Spring Data JPA](https://spring.io/projects/spring-data-jpa) as well as easy to setup REST endpoint capabilities using [Spring MVC](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html). Furthermore it has good support for [websockets](https://de.wikipedia.org/wiki/WebSocket#:~:text=Das%20WebSocket%2DProtokoll%20ist%20ein,der%20auch%20WebSockets%20unterst%C3%BCtzt%2C%20herzustellen.) using the [STOMP](https://stomp.github.io/) protocol. 
+The application is set up as a micro-service architecture and sub-divided into front- and backend services. The _pokino-app_ frontend is not subdivided into several services and is implemented using the [Angular](https://angular.io/) framework. The three backend services are implemented as [Java Spring Boot](https://spring.io/) applications.
 
 <p align="center">
   <img width="700" src="https://github.com/pokino-land/pokino/blob/main/wiki/pokino-services.png">
@@ -56,6 +57,19 @@ The Frontend is organised into the following
 <p align="center">
   <img width="600" src="https://github.com/pokino-land/pokino/blob/main/wiki/auxiliary_technologies.png">
 </p>
+
+### Technologies Decision Making
+#### Frontend Framework
+This choice is based on the fact that Angular is a popular full-fledged frontend framework backed by a large community and support. Furthermore, one team-member had substantial experience in using Angular while a second one was keen to learn more about it. 
+
+#### Rendering
+ThreeJs offered couple of examples which worked quite out-of-the-box and a convincing set of features which we needed to setup our rendering pipeline. Initial tests showed that it integrates well with our Angular frontend setup.
+
+##### Java Backend and Spring Boot Framework
+We would mainly weight Java against Python as the main language to use in the backend services. We had experience in either but opted for the safety net of a statically typed language which is a clear advantage of Java over Python. Also, Matthäus uses Java Spring at work and was eager to dive deeper into the technology. The Spring ecosystem is a popular choice for web backend systems and we were eager to learn more about it. It has excellent support for database integration via [Spring Data JPA](https://spring.io/projects/spring-data-jpa) as well as easy to setup REST endpoint capabilities using [Spring MVC](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html). Furthermore it has good support for [websockets](https://de.wikipedia.org/wiki/WebSocket#:~:text=Das%20WebSocket%2DProtokoll%20ist%20ein,der%20auch%20WebSockets%20unterst%C3%BCtzt%2C%20herzustellen.) using the [STOMP](https://stomp.github.io/) protocol. Using Spring Boot allowed us to fire up running web services very quickly and manage the dependencies via Maven very easily. One drawback of using Maven with Docker is that the Maven cache is not persistent within the image which leads to long built times. This can be mitigated by mounting a local maven cache into the container but this comes at the cost of giving up some notions of inherent encapsulation of containers.
+
+##### Auxiliary Technologies
+The provided stack pretty much covers state-of-the-art tooling such as Postman or Swagger and easy-to-use cloud services. The only controversial technology here is GCP for the deployment. Please refer to the deployability section down below for a more in-depth discussion.
 
 # Source Code Structure
 ## Single- vs Multi-Repository Setup
@@ -149,7 +163,7 @@ The frontend uses [karma](https://karma-runner.github.io/latest/index.html) and 
 Initially, we wanted to test the rendered game using protractor: this would have enabled us to fully harness the potential of end-to-end tests in that we could have tested the fully rendered game. Due to time reasons, we could unfortunately not implement these tests. It would have been a useful addition to the project for directly testing the final game mechanics, and would be on the top of our bucket list if we had more time.
 
 ## Backend
-The backend uses the popular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services.
+The backend uses the popular [junit5](https://junit.org/junit5/docs/current/user-guide/) testing framerwork. Functionality is being tested in (i) unit and (ii) integration tests. Unit tests usually cover single logical entities of code without any further dependencies while integration tests use mocking by means of the popular [mockito](https://site.mockito.org/) library. We use [jacoco](https://github.com/jacoco/jacoco) to generate code coverage reports for backend services. These are pushed to codecov during the CI process using travis.
 
 ## Code Coverage
 As described in the CI/CD section, every service holds its own travis definition file. It is responsible to push the code coverage reports which are generated e.g. by jacoco to codecov for visualization and coverage tracking. A badge with the current code coverage and link to our codecov repository has been added to the main README.
@@ -165,8 +179,8 @@ To test our running application (e.g. querying the game statuses) and run throug
 </p>
 
 # Conclusions
-## Generally
-In general we feel that our project went very well, and that we could meet all the requirements and in some cases beyond. The game is still a bit buggy, and in the hosted version on 34.65.96.186:4200/, turn-taking does not work (last time we tested locally, it did work however - seems to be a weird JSON parsing bug), but given the time that we had we think that the result is appealing. We also learned a lot in a variety of different fields, such as organizing a project, building backend applications with Spring Boot and frontend applications with Angular, rendering an actual game with ThreeJS, implementing real-time streaming, deployment, continuous integration - and the list goes on. Building this application from scratch exposed us to all sorts of different problems and we feel that it greatly widened our horizons.
+## General
+In general we are confident that our project went very well and that we could meet all the requirements and in some cases even beyond. Especially when it comes to development style and the deployment of best-practice software engineering techniques. The game application is still a bit buggy, and in the hosted version on 34.65.96.186:4200/, turn-taking does not work (last time we tested locally, it did work however - seems to be a weird JSON parsing bug), but given the time that we had we think that the result is appealing. We also learned a lot in a variety of different fields, such as organizing a project, building backend applications with Spring Boot and frontend applications with Angular, rendering an actual game with ThreeJS, implementing real-time streaming via websockets, continuous deployment, continuous integration - and the list goes on. Building this application from scratch exposed us to all sorts of different problems and we feel that it greatly widened our horizons.
 
 ## Challenges
 ### Real-Time Streaming
@@ -177,5 +191,6 @@ Initially we wanted to stream using RabbitMQ; we spent a lot of time with resear
 
 ### Travis Budget
 Travis has a budget when using their virtual machines to run the CI/CD pipeline when using a free account. After a certain amount of builds the budget is used up, and no more automatic testing and builds are possible. Their premium account is quite expensive, so we just created a new travis account to start over with the free budget. We had to do this procedure several times, but the next time a different free to use service, would be better.
+
 ### Google Compute Engine Authorization
-The connection of travis ci and the google compute engine is quite difficult. We didnt use the app engine which has some inbuild travis support already, since we wanted to use our own deployment pipeline.
+The connection of travis ci and the google compute engine is quite difficult. We didn't use the app engine which has some in-built travis support already, since we wanted to use our own deployment pipeline.
